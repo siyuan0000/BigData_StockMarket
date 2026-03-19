@@ -175,3 +175,9 @@ temp/
 results/logs/
 models/*/checkpoints/
 models/*/training_logs/
+
+# Project specific
+scripts/
+models/
+data/
+venv/
