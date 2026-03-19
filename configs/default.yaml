@@ -1,0 +1,85 @@
+# Default configuration for Stock Market Sentiment Analysis
+
+# Data paths
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  splits_dir: "data/splits"
+  
+  # File names
+  raw_data: "original_dataset.csv"
+  cleaned_data: "full_cleaned_dataset.csv"
+  train_data: "train.csv"
+  test_data: "test.csv"
+
+# Model settings
+models:
+  # RoBERTa settings
+  roberta:
+    model_name: "roberta-base"
+    num_labels: 3
+    max_length: 256
+    batch_size: 16
+    learning_rate: 2e-5
+    num_epochs: 5
+    warmup_steps: 100
+    
+  # Qwen settings
+  qwen:
+    model_name: "Qwen/Qwen2.5-0.5B-Instruct"
+    max_length: 512
+    temperature: 0.7
+    
+  # MiniCPM settings
+  minicpm:
+    model_name: "openbmb/MiniCPM4-0.5B"
+    max_length: 512
+    temperature: 0.7
+
+# Evaluation settings
+evaluation:
+  test_size: 300
+  random_seed: 42
+  metrics: ["accuracy", "precision", "recall", "f1"]
+  
+  # Sample sizes for quick evaluation
+  quick_eval_samples: 30
+  full_eval_samples: 300
+
+# Training settings
+training:
+  output_dir: "models/trained"
+  logging_dir: "results/logs"
+  save_steps: 100
+  eval_steps: 50
+  save_total_limit: 3
+  
+  # Early stopping
+  early_stopping_patience: 3
+  early_stopping_threshold: 0.001
+
+# Report settings
+reports:
+  output_dir: "results/reports"
+  template_dir: "configs/report_templates"
+  
+  # Report formats
+  formats: ["md", "html", "pdf"]
+  
+  # Email settings
+  email:
+    enabled: false
+    sender: "your-email@example.com"
+    recipients: ["recipient1@example.com", "recipient2@example.com"]
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "results/logs/project.log"
+  
+  # Rotating logs
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
