@@ -179,5 +179,6 @@ models/*/training_logs/
 # Project specific
 scripts/
 models/
-data/
 venv/
+
+.env.local
