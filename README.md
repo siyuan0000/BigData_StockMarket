@@ -8,11 +8,12 @@ A comprehensive sentiment analysis project for stock market crash texts, evaluat
 
 ## 📊 Project Overview
 
-This project analyzes sentiment in stock market crash-related texts using four different AI models:
-- **Qwen2.5-0.5B-Instruct** (Zero-shot)
+This project analyzes sentiment in stock market crash-related texts using various AI models:
+- **Qwen2.5-0.5B-Instruct** & **Qwen3.5-4B** (Zero-shot)
+- **Qwen3.0-6B** (Fine-tuned)
 - **MiniCPM4-0.5B** (Zero-shot) 
-- **Qwen3.5-4B** (Zero-shot)
-- **RoBERTa-base** (Fine-tuned)
+- **RoBERTa-base** & **FinBERT** (Fine-tuned)
+- **DeepSeek** (Chain-of-Thought Evaluation)
 
 ### Key Findings
 - **Best Model**: RoBERTa fine-tuned (Accuracy: 0.6867, Inference: 0.017s/sample)
@@ -25,36 +26,11 @@ This project analyzes sentiment in stock market crash-related texts using four d
 ```
 stock-market-sentiment-analysis/
 ├── data/                          # Data files
-│   ├── raw/                       # Original datasets
-│   ├── processed/                 # Cleaned datasets
-│   └── splits/                    # Train/test splits
-├── src/                           # Source code
-│   ├── data_preprocessing/        # Data processing scripts
-│   ├── model_evaluation/          # Model evaluation scripts
-│   ├── model_training/           # Model training scripts
-│   └── utils/                     # Utility functions
+├── evaluation/                    # Model evaluation scripts and notebooks
+├── stage12-EDA/                   # Data exploration and analysis notebooks
+├── stage3-train/                  # Model training scripts (e.g., Qwen 3.0-6B)
 ├── models/                        # Model-related files
-│   ├── qwen3.5_4b/               # Qwen3.5-4B related
-│   ├── roberta/                  # RoBERTa related
-│   └── lightweight/              # Lightweight models
-├── results/                       # Results and outputs
-│   ├── evaluations/              # Evaluation results
-│   ├── reports/                  # Generated reports
-│   └── logs/                     # Log files
-├── docs/                          # Documentation
-│   ├── project/                  # Project documentation
-│   ├── technical/                # Technical documentation
-│   └── api/                      # API documentation
-├── notebooks/                     # Jupyter notebooks
-│   ├── exploration/              # Data exploration
-│   ├── analysis/                 # Data analysis
-│   └── experiments/              # Experiments
-├── tests/                         # Test files
-│   ├── unit/                     # Unit tests
-│   └── integration/              # Integration tests
-├── configs/                       # Configuration files
 ├── scripts/                       # Utility scripts
-├── requirements/                  # Dependency files
 └── README.md                      # This file
 ```
 
